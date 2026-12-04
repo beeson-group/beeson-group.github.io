@@ -220,17 +220,22 @@
         color: var(--color-subtle);
       }
 
-      /* a preview is closed until the reader opens it. its switch is at the right of the name */
-      .fold > summary {
+      /* a preview is closed until the reader opens it. its switch is at the right of the name, where a piece of
+         software without a page has a note */
+      .fold > summary,
+      .row-note {
         position: absolute;
         top: 0;
         right: 0;
-        display: flex;
-        align-items: center;
-        gap: 0.45rem;
         padding: 0.3rem 0 0.3rem 0.75rem;
         font-size: var(--fs-1);
         color: var(--color-subtle);
+      }
+
+      .fold > summary {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
         list-style: none;
         cursor: pointer;
         user-select: none;
@@ -592,7 +597,8 @@
               <p class="row-meta"><a href="https://pytycho.readthedocs.io/en/stable/gallery.html">Gallery</a> <a href="https://pytycho.readthedocs.io/">Documentation</a> <a href="https://github.com/beeson-group/tycho">Source</a></p>
             </li>
             <li>
-              <h3 class="row-title"><a href="https://beeson.princeton.edu/research/#pydylan">pydylan</a></h3>
+              <h3 class="row-title">pydylan</h3>
+              <p class="row-note">Coming soon</p>
               <p class="row-text">A Python interface to DyLAN, our solver for impulsive and low-thrust trajectory optimization in multibody systems.</p>
               <p class="row-meta"><a href="https://beeson.princeton.edu/research/#pydylan">Description</a></p>
             </li>
