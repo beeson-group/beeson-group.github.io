@@ -39,6 +39,7 @@
   // at any size the whole path is inside the viewport
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight, ratio = Math.min(devicePixelRatio || 1, 3);
+    if (!w || !h) return;
     const column = Math.min(w, COLUMN), margin = (w - column) / 2;
     const wide = margin > 120 ? (column / 2 + 0.55 * margin) / 0.95 : Infinity;
     const scale = Math.min(wide, (w / 2 - 10) / 1.1, (h / 2 - 12) / 0.7);
