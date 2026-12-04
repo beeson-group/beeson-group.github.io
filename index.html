@@ -17,6 +17,7 @@
     <meta property="og:url" content="https://beeson-group.github.io/">
     <meta property="og:type" content="website">
     <script src="/backdrop.js" defer></script>
+    <script src="/stage.js" defer></script>
     <style>
       @font-face {
         font-family: 'Inter Variable';
@@ -216,6 +217,97 @@
 
       .row-meta a {
         color: var(--color-subtle);
+      }
+
+      /* a preview is wider than the column of text, as far as 64rem, and it keeps to the middle of the page */
+      .stage {
+        width: min(64rem, 100vw - 2 * var(--pad-x));
+        margin-top: 1rem;
+        margin-left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .stage-screen {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border: 1px solid var(--color-line);
+        border-radius: 12px;
+        background: #050505;
+      }
+
+      .stage-poster,
+      .stage-screen iframe,
+      .stage-cover {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .stage-poster {
+        object-fit: cover;
+      }
+
+      /* the live page is over its still once it has loaded, and the cover is over both */
+      .stage-screen iframe {
+        z-index: 1;
+        border: 0;
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+
+      .stage-screen iframe.live {
+        opacity: 1;
+      }
+
+      .stage-cover {
+        z-index: 2;
+        display: grid;
+        place-items: end center;
+        padding: 0 0 1rem;
+        border: 0;
+        background: transparent;
+        color: #f2f2ef;
+        font: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .stage-cover[hidden] {
+        display: none;
+      }
+
+      .stage-cover span {
+        padding: 0.4rem 1rem;
+        border: 1px solid #3a3a36;
+        border-radius: 999px;
+        background: rgb(5 5 5 / 0.8);
+        font-size: var(--fs-1);
+        transition: opacity 0.2s;
+      }
+
+      @media (hover: hover) {
+        .stage-cover span {
+          opacity: 0;
+        }
+
+        .stage-cover:hover span,
+        .stage-cover:focus-visible span {
+          opacity: 1;
+        }
+      }
+
+      .stage-cover:focus-visible {
+        outline-offset: -4px;
+        border-radius: 12px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .stage-screen iframe,
+        .stage-cover span {
+          transition: none;
+        }
       }
 
       *,
@@ -450,11 +542,23 @@
             <li>
               <h3 class="row-title"><a href="https://github.com/beeson-group/tycho">TyCHO</a></h3>
               <p class="row-text">An open-source toolkit for animated, interactive astrodynamics visualizations. Each visualization is a single HTML file that opens in any browser.</p>
+              <figure class="stage" data-preview="https://claudiovestini.com/tycho/manifolds/preview.html" data-title="A page made with TyCHO, live preview">
+                <div class="stage-screen">
+                  <img class="stage-poster" src="https://claudiovestini.com/tycho/manifolds/poster.webp" width="1280" height="720" alt="A page made with TyCHO: the invariant manifolds of periodic orbits of the Earth–Moon system" loading="lazy" decoding="async">
+                  <button type="button" class="stage-cover" hidden><span>Click to interact</span></button>
+                </div>
+              </figure>
               <p class="row-meta"><a href="https://pytycho.readthedocs.io/en/stable/examples/manifolds.html">Open this page</a> <a href="https://pytycho.readthedocs.io/en/stable/gallery.html">Gallery</a> <a href="https://pytycho.readthedocs.io/">Documentation</a> <a href="https://github.com/beeson-group/tycho">Source</a></p>
             </li>
             <li>
               <h3 class="row-title"><a href="https://github.com/beeson-group/tycho-talk">Tycho Talk</a></h3>
               <p class="row-text">A template and an editor for HTML presentations.</p>
+              <figure class="stage" data-preview="/tycho-talk/" data-title="The demo deck of Tycho Talk, live preview">
+                <div class="stage-screen">
+                  <img class="stage-poster" src="/previews/tycho-talk.webp" width="1024" height="576" alt="The title slide of the demo deck of Tycho Talk" loading="lazy" decoding="async">
+                  <button type="button" class="stage-cover" hidden><span>Click to interact</span></button>
+                </div>
+              </figure>
               <p class="row-meta"><a href="https://beeson-group.github.io/tycho-talk/">Open the demo deck</a> <a href="https://github.com/beeson-group/tycho-talk">Source</a></p>
             </li>
             <li>
