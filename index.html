@@ -16,6 +16,7 @@
     <meta property="og:description" content="The research group of Ryne Beeson in Mechanical and Aerospace Engineering at Princeton University: our open-source software and our public talks.">
     <meta property="og:url" content="https://beeson-group.github.io/">
     <meta property="og:type" content="website">
+    <script src="/backdrop.js" defer></script>
     <style>
       @font-face {
         font-family: 'Inter Variable';
@@ -370,7 +371,6 @@
         max-width: none;
         height: 100vh;
         height: 100lvh;
-        object-fit: cover;
         pointer-events: none;
       }
 
@@ -490,8 +490,8 @@
     </style>
   </head>
   <body>
-    <!-- three families of periodic orbits in the Earth-Moon rotating frame, written by tools/orbits.mjs -->
-    <img class="backdrop" src="/orbits.svg" alt="" aria-hidden="true">
+    <!-- the transfer of the logo of the group, traced by backdrop.js -->
+    <canvas class="backdrop" aria-hidden="true"></canvas>
     <a href="#main" class="skip">Skip to content</a>
     <div class="site">
       <header class="site-header">
