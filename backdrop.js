@@ -6,7 +6,7 @@
   if (!pen) return;
 
   const SECONDS = 20;
-  const COLUMN = 752;
+  const COLUMN = 1072;
   const SEEN = 'backdrop-traced';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const tubes = document.createElement('canvas');
