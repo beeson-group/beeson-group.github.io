@@ -1,12 +1,19 @@
 # beeson-group.github.io
 
-The landing page of the Beeson group at Princeton University, served at <https://beeson-group.github.io/>. On this page we link to our open-source software and to our public talks, and we point to [our website at Princeton](https://beeson.princeton.edu/) for everything else.
+The landing page of the Beeson group at Princeton University, served at <https://beeson-group.github.io/>. On this page we show our open-source software, and we point to [our website at Princeton](https://beeson.princeton.edu/) for everything else.
 
 ## Editing the page
 
-The page is one static file, `index.html`, with its styles inline, and one script, `backdrop.js`, for the backdrop. It does not have a build step or a framework. People, software, and talks are plain lists in this file. After a push to `main`, the change is live within a minute or two through GitHub Pages.
+The page is one static file, `index.html`, with its styles inline, and two scripts, `backdrop.js` for the backdrop and `stage.js` for the previews. It does not have a build step or a framework. The text at the top is the text of the profile of the organization, `profile/README.md` in the repository `.github`, and the software is a plain list. After a push to `main`, the change is live within a minute or two through GitHub Pages.
 
 The page is light or dark according to the setting of the visitor's system. Its look is shared with the personal sites of two members of the group, [claudiovestini.com](https://claudiovestini.com/) and [jannikgraebner.github.io](https://jannikgraebner.github.io/).
+
+## The previews
+
+A piece of software with a public page is shown with a live preview of this page, in a frame over a still, as on the TyCHO page of claudiovestini.com. In `stage.js` we load the page when the preview is near the viewport, or after a tap on a touch screen, and we take it off when the preview is out of view.
+
+- The preview of TyCHO is `https://claudiovestini.com/tycho/manifolds/preview.html`, with the still `poster.webp` beside it. Both are downloaded from the latest release of TyCHO at each build of claudiovestini.com, hence they stay current without a change here.
+- The preview of Tycho Talk is its demo deck, the project site `/tycho-talk/`. Its still is `previews/tycho-talk.webp`, a screenshot of the title slide at 1024 px by 576 px.
 
 ## The backdrop
 
