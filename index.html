@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Beeson Group</title>
-    <meta name="description" content="The research group of Ryne Beeson in Mechanical and Aerospace Engineering at Princeton University: our open-source software and our public talks.">
+    <meta name="description" content="The research group of Ryne Beeson in Mechanical and Aerospace Engineering at Princeton University, and our open-source software.">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)">
@@ -13,7 +13,7 @@
     <link rel="icon" href="/brand/favicon-192x192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon-180x180.png">
     <meta property="og:title" content="Beeson Group">
-    <meta property="og:description" content="The research group of Ryne Beeson in Mechanical and Aerospace Engineering at Princeton University: our open-source software and our public talks.">
+    <meta property="og:description" content="The research group of Ryne Beeson in Mechanical and Aerospace Engineering at Princeton University, and our open-source software.">
     <meta property="og:url" content="https://beeson-group.github.io/">
     <meta property="og:type" content="website">
     <script src="/backdrop.js" defer></script>
@@ -119,18 +119,16 @@
       }
 
       .site-header {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        grid-template-areas: 'name github' 'nav nav';
+        display: flex;
         align-items: center;
-        gap: 0 1rem;
+        justify-content: space-between;
+        gap: 1rem;
         padding-top: 1rem;
         padding-bottom: 0.5rem;
         border-bottom: 1px solid var(--color-line);
       }
 
       .wordmark {
-        grid-area: name;
         font-family: var(--font-serif);
         font-size: var(--fs-3);
         font-weight: 600;
@@ -139,32 +137,12 @@
       }
 
       .github {
-        grid-area: github;
         margin-right: -0.5rem;
-      }
-
-      .site-header nav {
-        grid-area: nav;
-      }
-
-      .nav-list {
-        gap: 0 0.75rem;
-        margin-inline: -0.4rem;
-      }
-
-      .nav-list a {
-        padding: 0.5rem 0.4rem;
       }
 
       @media (min-width: 40em) {
         .site-header {
-          grid-template-columns: 1fr auto auto;
-          grid-template-areas: 'name nav github';
           padding-bottom: 0.75rem;
-        }
-
-        .nav-list {
-          font-size: var(--fs-1);
         }
 
         .main {
@@ -232,25 +210,8 @@
         color: var(--color-subtle);
       }
 
-      .people {
-        margin-top: 0.5rem;
-      }
-
-      .people li {
-        padding-block: 0.6rem;
-      }
-
-      .rows {
-        margin-top: 0.5rem;
-      }
-
-      .rows li {
-        padding-block: 1rem;
-      }
-
-      .people li + li,
-      .rows li + li {
-        border-top: 1px dashed var(--color-line);
+      .software > li {
+        margin-top: 2.5rem;
       }
 
       .row-meta a {
@@ -374,21 +335,6 @@
         pointer-events: none;
       }
 
-      .nav-list {
-        display: flex;
-        flex-wrap: wrap;
-      }
-
-      .nav-list a {
-        display: inline-block;
-        color: var(--color-subtle);
-        text-decoration: none;
-      }
-
-      .nav-list a:hover {
-        color: var(--color-text);
-      }
-
       .github {
         display: grid;
         place-items: center;
@@ -411,11 +357,6 @@
         display: grid;
         align-items: center;
         gap: 1.25rem;
-      }
-
-      .role {
-        margin-top: 0.5rem;
-        color: var(--color-subtle);
       }
 
       .prose {
@@ -441,19 +382,6 @@
 
       .section-head a {
         font-size: var(--fs-1);
-      }
-
-      .people li {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0 1rem;
-      }
-
-      .people span {
-        font-size: var(--fs-1);
-        color: var(--color-subtle);
       }
 
       .row-title {
@@ -482,7 +410,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.25rem 1.25rem;
-        margin-top: 0.35rem;
+        margin-top: 0.6rem;
         font-size: var(--fs-1);
         color: var(--color-muted);
         font-variant-numeric: tabular-nums;
@@ -499,81 +427,40 @@
         <a class="github" href="https://github.com/beeson-group" aria-label="GitHub" title="GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.001 2C6.47598 2 2.00098 6.475 2.00098 12C2.00098 16.425 4.86348 20.1625 8.83848 21.4875C9.33848 21.575 9.52598 21.275 9.52598 21.0125C9.52598 20.775 9.51348 19.9875 9.51348 19.15C7.00098 19.6125 6.35098 18.5375 6.15098 17.975C6.03848 17.6875 5.55098 16.8 5.12598 16.5625C4.77598 16.375 4.27598 15.9125 5.11348 15.9C5.90098 15.8875 6.46348 16.625 6.65098 16.925C7.55098 18.4375 8.98848 18.0125 9.56348 17.75C9.65098 17.1 9.91348 16.6625 10.201 16.4125C7.97598 16.1625 5.65098 15.3 5.65098 11.475C5.65098 10.3875 6.03848 9.4875 6.67598 8.7875C6.57598 8.5375 6.22598 7.5125 6.77598 6.1375C6.77598 6.1375 7.61348 5.875 9.52598 7.1625C10.326 6.9375 11.176 6.825 12.026 6.825C12.876 6.825 13.726 6.9375 14.526 7.1625C16.4385 5.8625 17.276 6.1375 17.276 6.1375C17.826 7.5125 17.476 8.5375 17.376 8.7875C18.0135 9.4875 18.401 10.375 18.401 11.475C18.401 15.3125 16.0635 16.1625 13.8385 16.4125C14.201 16.725 14.5135 17.325 14.5135 18.2625C14.5135 19.6 14.501 20.675 14.501 21.0125C14.501 21.275 14.6885 21.5875 15.1885 21.4875C19.259 20.1133 21.9999 16.2963 22.001 12C22.001 6.475 17.526 2 12.001 2Z"/></svg>
         </a>
-        <nav aria-label="Sections">
-          <ul class="nav-list">
-            <li><a href="#people">People</a></li>
-            <li><a href="#software">Software</a></li>
-            <li><a href="#talks">Talks</a></li>
-          </ul>
-        </nav>
       </header>
 
       <main id="main" tabindex="-1" class="main">
         <section class="intro">
-          <div>
-            <h1>Beeson Group</h1>
-            <p class="role">Mechanical and Aerospace Engineering<br>Princeton University</p>
-          </div>
+          <h1>Beeson Group</h1>
           <img class="portrait" src="/brand/logo.webp" width="320" height="320" alt="Logo of the Beeson Group">
         </section>
 
+        <!-- the text of the profile of the organization on GitHub, .github/profile/README.md -->
         <div class="prose">
-          <p>Our research group is motivated by questions related to space flight, weather, and policy. Addressing these problems requires the development of new theory and algorithms for data assimilation, optimal control, and dynamical systems theory.</p>
-          <p>Our research, publications, and teaching are described on <a href="https://beeson.princeton.edu/">our website at Princeton</a>. This page collects our open-source software and our public talks.</p>
+          <p><a href="https://beeson.princeton.edu/">Prof. Ryne Beeson</a>'s research group, department of <a href="https://mae.princeton.edu/">Mechanical and Aerospace Engineering</a>, Princeton University.</p>
+          <p>Check out <a href="https://beeson.princeton.edu/">our website</a> for more information.</p>
         </div>
-
-        <section id="people" class="section">
-          <div class="section-head">
-            <h2>People</h2>
-            <a href="https://beeson.princeton.edu/people/">All members and alumni</a>
-          </div>
-          <ul class="people">
-            <li><a href="https://beeson.princeton.edu/people/">Ryne Beeson</a> <span>Principal investigator</span></li>
-            <li>Amlan Sinha <span>PhD candidate</span></li>
-            <li>Anjian Li <span>PhD candidate</span></li>
-            <li>Arjun Chhabra <span>PhD candidate</span></li>
-            <li><a href="https://jannikgraebner.github.io/">Jannik Gräbner</a> <span>PhD candidate</span></li>
-            <li>Jack Sydney Schwartz <span>PhD student</span></li>
-            <li><a href="https://claudiovestini.com/">Claudio Vestini</a> <span>PhD student</span></li>
-          </ul>
-        </section>
 
         <section id="software" class="section">
           <div class="section-head">
             <h2>Software</h2>
             <a href="https://github.com/beeson-group">GitHub</a>
           </div>
-          <ul class="rows">
+          <ul class="software">
             <li>
               <h3 class="row-title"><a href="https://github.com/beeson-group/tycho">TyCHO</a></h3>
               <p class="row-text">An open-source toolkit for animated, interactive astrodynamics visualizations. Each visualization is a single HTML file that opens in any browser.</p>
-              <p class="row-meta"><a href="https://pytycho.readthedocs.io/">Documentation</a> <a href="https://pytycho.readthedocs.io/en/stable/gallery.html">Gallery</a> <a href="https://github.com/beeson-group/tycho">Source</a></p>
+              <p class="row-meta"><a href="https://pytycho.readthedocs.io/en/stable/examples/manifolds.html">Open this page</a> <a href="https://pytycho.readthedocs.io/en/stable/gallery.html">Gallery</a> <a href="https://pytycho.readthedocs.io/">Documentation</a> <a href="https://github.com/beeson-group/tycho">Source</a></p>
             </li>
             <li>
               <h3 class="row-title"><a href="https://github.com/beeson-group/tycho-talk">Tycho Talk</a></h3>
-              <p class="row-text">A template and an editor for HTML presentations. The talks below are made with it.</p>
-              <p class="row-meta"><a href="https://beeson-group.github.io/tycho-talk/">Demo</a> <a href="https://github.com/beeson-group/tycho-talk">Source</a></p>
+              <p class="row-text">A template and an editor for HTML presentations.</p>
+              <p class="row-meta"><a href="https://beeson-group.github.io/tycho-talk/">Open the demo deck</a> <a href="https://github.com/beeson-group/tycho-talk">Source</a></p>
             </li>
             <li>
               <h3 class="row-title"><a href="https://beeson.princeton.edu/research/#pydylan">pydylan</a></h3>
               <p class="row-text">A Python interface to DyLAN, our solver for impulsive and low-thrust trajectory optimization in multibody systems.</p>
               <p class="row-meta"><a href="https://beeson.princeton.edu/research/#pydylan">Description</a></p>
-            </li>
-          </ul>
-        </section>
-
-        <section id="talks" class="section">
-          <div class="section-head">
-            <h2>Talks</h2>
-          </div>
-          <ul class="rows">
-            <li>
-              <h3 class="row-title"><a href="https://beeson-group.github.io/talk-normal-forms/">Computing normal forms at equilibrium points and periodic orbits</a></h3>
-              <p class="row-meta"><span>Claudio Vestini</span> <time datetime="2026-11-19">November 19, 2026</time></p>
-            </li>
-            <li>
-              <h3 class="row-title"><a href="https://beeson-group.github.io/talk-bifurcation-tracking/">Tracking bifurcations of periodic orbit families</a></h3>
-              <p class="row-meta"><span>Claudio Vestini</span> <time datetime="2026-11-09">November 9, 2026</time> <span>Beeson group meeting</span></p>
             </li>
           </ul>
         </section>
