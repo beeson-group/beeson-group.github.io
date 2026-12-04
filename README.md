@@ -12,14 +12,16 @@ The page is light or dark according to the setting of the visitor's system. Its 
 
 Tycho Talk and TyCHO are named by their sites, tycho.talk and tycho.observer, and each name is a link to its site. The site of TyCHO is not served at tycho.observer yet, hence for now this name is a link to the documentation of TyCHO. Once the site is served, the link in `index.html` is to be changed to `https://tycho.observer/`.
 
-Each of the two has a live preview, a page in a frame over a still, as on the TyCHO page of claudiovestini.com. A preview is closed at first and as wide as the text. In `stage.js` we load the page when the reader opens the preview, and we take it off when the preview is closed or out of view.
+Each of the two has a live preview, a page in a frame over a still, as on the TyCHO page of claudiovestini.com. A preview is closed at first and as wide as the text, whose column of 64rem is the wide column of claudiovestini.com. In `stage.js` we load the page when the reader opens the preview. One page runs at a time, since two of them at once are slow: a preview goes back to its still when it is closed or out of view, and when another preview is started.
 
 - The preview of Tycho Talk is its demo deck, the project site `/tycho-talk/`. Its still is `previews/tycho-talk.webp`, a screenshot of the title slide at 1024 px by 576 px.
-- The preview of TyCHO is `https://claudiovestini.com/tycho/manifolds/preview.html`, with the still `poster.webp` beside it. Both are downloaded from the latest release of TyCHO at each build of claudiovestini.com, hence they stay current without a change here.
+- The preview of TyCHO is the periodic orbit catalog, `https://claudiovestini.com/tycho/periodic-orbit-catalog/preview.html`, with the still `poster.webp` beside it. Both are downloaded from the latest release of TyCHO at each build of claudiovestini.com, hence they stay current without a change here. The page is about 15 MB in transfer.
+
+pydylan is not released yet, hence it has the note "Coming soon" in place of a preview.
 
 ## The backdrop
 
-The backdrop is the low-thrust transfer that the logo of the group shows, from an orbit about the Earth to an orbit about the Moon through the halo orbit at the libration point L1. The stable and unstable tubes of the halo orbit are drawn with it. In `backdrop.js` we trace it once in 20 s, as on the title slide of [Tycho Talk](https://github.com/beeson-group/tycho-talk). It is drawn complete for a visitor who asks for reduced motion, and for one who comes back to the page in the same tab.
+The backdrop is the low-thrust transfer that the logo of the group shows, from an orbit about the Earth to an orbit about the Moon through the halo orbit at the libration point L1. The stable and unstable tubes of the halo orbit are drawn with it. In `backdrop.js` we trace it once in 20 s, as on the title slide of [Tycho Talk](https://github.com/beeson-group/tycho-talk). It is drawn complete for a visitor who asks for reduced motion, and for one who comes back to the page in the same tab. The trace is also completed at once when a preview is opened.
 
 The trajectories are in `brand/transfer.json`. This file is a thinned copy of `talk/brand/transfer.js` in the [tycho](https://github.com/beeson-group/tycho) repository, which was computed with DyLAN. To write the file again after a change of its source, run `tools/transfer.mjs` with Node, which is its only requirement.
 
