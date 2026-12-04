@@ -344,7 +344,8 @@
         }
 
         .stage-cover:hover span,
-        .stage-cover:focus-visible span {
+        .stage-cover:focus-visible span,
+        .stage:not(.playing) .stage-cover span {
           opacity: 1;
         }
       }
@@ -574,7 +575,7 @@
                 <figure class="stage" data-preview="/tycho-talk/" data-title="The demo deck of Tycho Talk, live preview">
                   <div class="stage-screen">
                     <img class="stage-poster" src="/previews/tycho-talk.webp" width="1024" height="576" alt="The title slide of the demo deck of Tycho Talk" loading="lazy" decoding="async">
-                    <button type="button" class="stage-cover" hidden><span>Click to interact</span></button>
+                    <button type="button" class="stage-cover" hidden><span></span></button>
                   </div>
                   <figcaption>The demo deck of Tycho Talk. <a href="https://beeson-group.github.io/tycho-talk/">Open it in full</a></figcaption>
                 </figure>
@@ -590,7 +591,7 @@
                 <figure class="stage" data-preview="https://claudiovestini.com/tycho/periodic-orbit-catalog/preview.html" data-title="The periodic orbit catalog, a page made with TyCHO, live preview">
                   <div class="stage-screen">
                     <img class="stage-poster" src="https://claudiovestini.com/tycho/periodic-orbit-catalog/poster.webp" width="1280" height="720" alt="A catalog of periodic orbits of the circular restricted three-body problem" loading="lazy" decoding="async">
-                    <button type="button" class="stage-cover" hidden><span>Click to interact</span></button>
+                    <button type="button" class="stage-cover" hidden><span></span></button>
                   </div>
                   <figcaption>The periodic orbit catalog, a page made with TyCHO. <a href="https://pytycho.readthedocs.io/en/stable/examples/periodic-orbit-catalog.html">Open it in full</a></figcaption>
                 </figure>

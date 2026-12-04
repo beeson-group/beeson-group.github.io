@@ -38,7 +38,7 @@
   // the Earth is at the middle of the page, under the text. on a wide screen the Moon is in the right margin, and
   // at any size the whole path is inside the viewport
   function fit() {
-    const w = canvas.clientWidth, h = canvas.clientHeight, ratio = Math.min(devicePixelRatio || 1, 3);
+    const w = canvas.clientWidth, h = canvas.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2);
     if (!w || !h) return;
     const column = Math.min(w, COLUMN), margin = (w - column) / 2;
     const wide = margin > 120 ? (column / 2 + 0.55 * margin) / 0.95 : Infinity;
@@ -188,6 +188,13 @@
       if (still.matches) clock = Infinity;
       draw(true);
     });
+    // the trace is completed when the reader opens a preview, hence it does not run beside the page of the preview.
+    // a toggle event does not bubble, and it is heard here while it is captured
+    document.addEventListener('toggle', ({ target }) => {
+      if (!target.open || clock === Infinity) return;
+      clock = Infinity;
+      draw(false);
+    }, true);
     fit();
     run();
   }
