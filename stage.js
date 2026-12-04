@@ -1,11 +1,12 @@
 // a preview is the live page of a piece of software in a frame over its still, as on the TyCHO page of
-// claudiovestini.com. with a mouse the page is loaded near the viewport, and it takes the pointer only after a
-// click, hence the wheel scrolls our page and not the preview. on a touch screen it is loaded after a tap. a
-// preview out of view is taken off, and its still is shown again
+// claudiovestini.com. it is closed at first, and the page is loaded when the reader opens it. the page takes the
+// pointer only after a click, hence the wheel scrolls our page and not the preview. a preview that is closed or
+// out of view is taken off, and its still is shown again
 (() => {
   const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
 
   for (const stage of document.querySelectorAll('.stage[data-preview]')) {
+    const fold = stage.closest('details');
     const screen = stage.querySelector('.stage-screen');
     const cover = stage.querySelector('.stage-cover');
     let frame = null;
@@ -37,12 +38,15 @@
       cover.hidden = false;
     });
 
-    new IntersectionObserver(
-      (entries) => {
-        if (!entries[entries.length - 1].isIntersecting) rest();
-        else if (!touch) load();
-      },
-      { rootMargin: touch ? '0px' : '200px 0px' },
-    ).observe(screen);
+    fold.addEventListener('toggle', () => {
+      if (fold.open) load();
+      else rest();
+    });
+
+    // on a touch screen, a preview that comes back into view is loaded again only after a tap
+    new IntersectionObserver((entries) => {
+      if (!entries[entries.length - 1].isIntersecting) rest();
+      else if (!touch && fold.open) load();
+    }).observe(screen);
   }
 })();

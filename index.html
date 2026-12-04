@@ -212,19 +212,68 @@
       }
 
       .software > li {
-        margin-top: 2.5rem;
+        position: relative;
+        margin-top: 2rem;
+      }
+
+      .software .row-title {
+        padding-right: 6rem;
       }
 
       .row-meta a {
         color: var(--color-subtle);
       }
 
-      /* a preview is wider than the column of text, as far as 64rem, and it keeps to the middle of the page */
+      /* a preview is closed until the reader opens it. its switch is at the right of the name */
+      .fold > summary {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.3rem 0 0.3rem 0.75rem;
+        font-size: var(--fs-1);
+        color: var(--color-subtle);
+        list-style: none;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .fold > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .fold > summary::after {
+        content: '';
+        width: 0.4rem;
+        height: 0.4rem;
+        border: solid currentColor;
+        border-width: 0 1.5px 1.5px 0;
+        transform: translateY(-0.12rem) rotate(45deg);
+        transition: transform 0.2s;
+      }
+
+      .fold[open] > summary::after {
+        transform: translateY(0.12rem) rotate(-135deg);
+      }
+
+      .fold > summary:hover {
+        color: var(--color-text);
+      }
+
       .stage {
-        width: min(64rem, 100vw - 2 * var(--pad-x));
         margin-top: 1rem;
-        margin-left: 50%;
-        transform: translateX(-50%);
+      }
+
+      .stage figcaption {
+        margin-top: 0.5rem;
+        font-size: var(--fs-1);
+        color: var(--color-muted);
+      }
+
+      .stage figcaption a {
+        color: var(--color-subtle);
       }
 
       .stage-screen {
@@ -305,7 +354,8 @@
 
       @media (prefers-reduced-motion: reduce) {
         .stage-screen iframe,
-        .stage-cover span {
+        .stage-cover span,
+        .fold > summary::after {
           transition: none;
         }
       }
@@ -481,18 +531,6 @@
         line-height: 1.3;
       }
 
-      .row-title a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .row-title a:hover {
-        text-decoration: underline;
-        text-decoration-color: var(--color-accent);
-        text-decoration-thickness: 2px;
-        text-underline-offset: 0.2em;
-      }
-
       .row-text {
         margin-top: 0.25rem;
         color: var(--color-subtle);
@@ -540,26 +578,34 @@
           </div>
           <ul class="software">
             <li>
-              <h3 class="row-title"><a href="https://github.com/beeson-group/tycho">TyCHO</a></h3>
-              <p class="row-text">An open-source toolkit for animated, interactive astrodynamics visualizations. Each visualization is a single HTML file that opens in any browser.</p>
-              <figure class="stage" data-preview="https://claudiovestini.com/tycho/manifolds/preview.html" data-title="A page made with TyCHO, live preview">
-                <div class="stage-screen">
-                  <img class="stage-poster" src="https://claudiovestini.com/tycho/manifolds/poster.webp" width="1280" height="720" alt="A page made with TyCHO: the invariant manifolds of periodic orbits of the Earth–Moon system" loading="lazy" decoding="async">
-                  <button type="button" class="stage-cover" hidden><span>Click to interact</span></button>
-                </div>
-              </figure>
-              <p class="row-meta"><a href="https://pytycho.readthedocs.io/en/stable/examples/manifolds.html">Open this page</a> <a href="https://pytycho.readthedocs.io/en/stable/gallery.html">Gallery</a> <a href="https://pytycho.readthedocs.io/">Documentation</a> <a href="https://github.com/beeson-group/tycho">Source</a></p>
+              <h3 class="row-title"><a href="https://tycho.talk/">tycho.talk</a></h3>
+              <p class="row-text">Tycho Talk, a template and an editor for HTML presentations.</p>
+              <details class="fold">
+                <summary>Preview</summary>
+                <figure class="stage" data-preview="/tycho-talk/" data-title="The demo deck of Tycho Talk, live preview">
+                  <div class="stage-screen">
+                    <img class="stage-poster" src="/previews/tycho-talk.webp" width="1024" height="576" alt="The title slide of the demo deck of Tycho Talk" loading="lazy" decoding="async">
+                    <button type="button" class="stage-cover" hidden><span>Click to interact</span></button>
+                  </div>
+                  <figcaption>The demo deck of Tycho Talk. <a href="https://beeson-group.github.io/tycho-talk/">Open it in full</a></figcaption>
+                </figure>
+              </details>
+              <p class="row-meta"><a href="https://github.com/beeson-group/tycho-talk">Source</a></p>
             </li>
             <li>
-              <h3 class="row-title"><a href="https://github.com/beeson-group/tycho-talk">Tycho Talk</a></h3>
-              <p class="row-text">A template and an editor for HTML presentations.</p>
-              <figure class="stage" data-preview="/tycho-talk/" data-title="The demo deck of Tycho Talk, live preview">
-                <div class="stage-screen">
-                  <img class="stage-poster" src="/previews/tycho-talk.webp" width="1024" height="576" alt="The title slide of the demo deck of Tycho Talk" loading="lazy" decoding="async">
-                  <button type="button" class="stage-cover" hidden><span>Click to interact</span></button>
-                </div>
-              </figure>
-              <p class="row-meta"><a href="https://beeson-group.github.io/tycho-talk/">Open the demo deck</a> <a href="https://github.com/beeson-group/tycho-talk">Source</a></p>
+              <h3 class="row-title"><a href="https://tycho.observer/">tycho.observer</a></h3>
+              <p class="row-text">TyCHO, an open-source toolkit for animated, interactive astrodynamics visualizations. Each visualization is a single HTML file that opens in any browser.</p>
+              <details class="fold">
+                <summary>Preview</summary>
+                <figure class="stage" data-preview="https://claudiovestini.com/tycho/manifolds/preview.html" data-title="A page made with TyCHO, live preview">
+                  <div class="stage-screen">
+                    <img class="stage-poster" src="https://claudiovestini.com/tycho/manifolds/poster.webp" width="1280" height="720" alt="The invariant manifolds of periodic orbits of the Earth–Moon system" loading="lazy" decoding="async">
+                    <button type="button" class="stage-cover" hidden><span>Click to interact</span></button>
+                  </div>
+                  <figcaption>A page made with TyCHO. <a href="https://pytycho.readthedocs.io/en/stable/examples/manifolds.html">Open it in full</a></figcaption>
+                </figure>
+              </details>
+              <p class="row-meta"><a href="https://pytycho.readthedocs.io/en/stable/gallery.html">Gallery</a> <a href="https://pytycho.readthedocs.io/">Documentation</a> <a href="https://github.com/beeson-group/tycho">Source</a></p>
             </li>
             <li>
               <h3 class="row-title"><a href="https://beeson.princeton.edu/research/#pydylan">pydylan</a></h3>
