@@ -251,12 +251,13 @@
         height: 0.4rem;
         border: solid currentColor;
         border-width: 0 1.5px 1.5px 0;
-        transform: translateY(-0.12rem) rotate(45deg);
+        transform: rotate(-45deg);
         transition: transform 0.2s;
       }
 
+      /* as in TyCHO, the chevron of a closed section points right, and the chevron of an open one points down */
       .fold[open] > summary::after {
-        transform: translateY(0.12rem) rotate(-135deg);
+        transform: translateY(-0.12rem) rotate(45deg);
       }
 
       .fold > summary:hover {
