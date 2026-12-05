@@ -3,14 +3,15 @@
   const pen = canvas?.getContext('2d');
   if (!pen) return;
 
-  const SECONDS = 18;
+  const SECONDS = 12;
   const COLUMN = 1072;
+  const WIDTH = 1.68;
+  const HEIGHT = 1.05;
+  const MOON = 0.6;
   const SEEN = 'backdrop-traced';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const pool = document.createElement('canvas');
-  const poolPen = pool.getContext('2d');
 
-  let paths = [], bodies = [], view = null, colors = {}, span = 0, clock = 0, frame = 0, last = 0;
+  let paths = [], moon = 0, view = null, colors = {}, span = 0, clock = 0, frame = 0, last = 0;
 
   function unpacked(steps, space, time) {
     const n = steps.length / 3, xy = new Float32Array(2 * n), t = new Float32Array(n);
@@ -36,13 +37,12 @@
     return out;
   }
 
-  function read({ space, time, mu, points, orbits, tubes }) {
-    bodies = [[-mu, 5], [1 - mu, 2.6], [points[0], 1.6], [points[1], 1.6]];
-    const out = orbits.map((steps) => ({ ...unpacked(steps, space, time), tone: 'text', alpha: 0.8, weight: 1.3, thick: true }));
-    for (const [ends, ...steps] of tubes) {
-      const tube = unpacked(steps, space, time), fade = ends ? 0.3 * tube.T : 0;
-      out.push({ ...tube, tone: 'orange', alpha: 0.42, weight: 1, tail: fade });
-      out.push({ ...mirrored(tube), tone: 'violet', alpha: 0.42, weight: 1, lead: fade });
+  function read({ space, time, mu, orbits, tubes }) {
+    moon = 1 - mu;
+    const out = orbits.map((steps) => ({ ...unpacked(steps, space, time), tone: 'text', alpha: 0.8, weight: 1.3 }));
+    for (const steps of tubes) {
+      const tube = unpacked(steps, space, time);
+      out.push({ ...tube, tone: 'orange', alpha: 0.42, weight: 1 }, { ...mirrored(tube), tone: 'violet', alpha: 0.42, weight: 1 });
     }
     span = Math.max(...out.map((p) => p.T));
     return out;
@@ -51,16 +51,14 @@
   function palette() {
     const css = getComputedStyle(document.documentElement);
     const color = (name) => css.getPropertyValue(name).trim();
-    return { orange: color('--color-accent'), violet: color('--color-mark'), text: color('--color-text'), body: color('--color-subtle') };
+    return { orange: color('--color-accent'), violet: color('--color-mark'), text: color('--color-text') };
   }
 
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2);
     if (!w || !h) return;
-    const margin = (w - Math.min(w, COLUMN)) / 2, tall = h / 2.5;
-    const beside = Math.min(w / 2 - margin / 2, (w / 2 - 8) / 1.21), wide = margin > 120 && beside >= tall;
-    const scale = wide ? beside : Math.max(Math.min(1.75 * w, 600), tall);
-    const origin = w / 2 - bodies[wide ? 0 : 1][0] * scale;
+    const wide = (w - COLUMN) / 2 > 120, scale = Math.max(w / WIDTH, Math.min(h / HEIGHT, 1.4 * w));
+    const origin = w * (wide ? MOON : 0.5) - moon * scale;
     view = { w, h, ratio, scale, origin };
     for (const p of paths) {
       for (let i = 0; i < p.t.length; i++) {
@@ -68,10 +66,8 @@
         p.px[2 * i + 1] = h / 2 - p.xy[2 * i + 1] * scale;
       }
     }
-    for (const c of [canvas, pool]) {
-      c.width = Math.round(w * ratio);
-      c.height = Math.round(h * ratio);
-    }
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
     draw(true);
   }
 
@@ -90,80 +86,38 @@
     return [px[2 * i - 2] + k * (px[2 * i] - px[2 * i - 2]), px[2 * i - 1] + k * (px[2 * i + 1] - px[2 * i - 1])];
   }
 
-  function shade(p, u) {
-    return Math.min(1, p.lead ? u / p.lead : 1, p.tail ? (p.T - u) / p.tail : 1) ** 2;
-  }
-
-  function stroke(c, p, from, to) {
+  function stroke(p, from, to) {
     const end = Math.min(to, p.T);
     if (end <= from) return;
-    const first = after(p, from);
-    let [x, y] = point(p, first, from), u = from;
-    c.beginPath();
-    c.moveTo(x, y);
-    for (let i = first; i < p.t.length; i++) {
-      const stop = p.t[i] >= end, v = stop ? end : p.t[i];
-      const [nx, ny] = stop ? point(p, i, end) : [p.px[2 * i], p.px[2 * i + 1]];
-      const k = shade(p, (u + v) / 2);
-      if (k < 1) {
-        c.stroke();
-        c.globalAlpha = p.alpha * k;
-        c.beginPath();
-        c.moveTo(x, y);
-        c.lineTo(nx, ny);
-        c.stroke();
-        c.globalAlpha = p.alpha;
-        c.beginPath();
-        c.moveTo(nx, ny);
-      } else c.lineTo(nx, ny);
-      [x, y, u] = [nx, ny, v];
-      if (stop) break;
-    }
-    c.stroke();
+    let i = after(p, from);
+    pen.beginPath();
+    pen.moveTo(...point(p, i, from));
+    for (; p.t[i] < end; i++) pen.lineTo(p.px[2 * i], p.px[2 * i + 1]);
+    pen.lineTo(...point(p, i, end));
+    pen.stroke();
   }
 
   function draw(all) {
     if (!view) return;
     const { w, h, ratio, scale, origin } = view, now = clock === Infinity ? Infinity : (clock / SECONDS) * span;
-    poolPen.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (all) poolPen.clearRect(0, 0, w, h);
+    const line = Math.max(1 / ratio, (0.7 * scale) / 900);
     pen.setTransform(ratio, 0, 0, ratio, 0, 0);
-    pen.clearRect(0, 0, w, h);
-    pen.lineCap = pen.lineJoin = poolPen.lineJoin = 'round';
-
-    for (const p of paths) {
-      if (p.thick) continue;
-      poolPen.strokeStyle = colors[p.tone];
-      poolPen.lineWidth = p.weight;
-      poolPen.globalAlpha = p.alpha;
-      stroke(poolPen, p, all ? 0 : p.done, now);
-      p.done = now;
-    }
-    pen.drawImage(pool, 0, 0, w, h);
-
-    pen.fillStyle = colors.body;
-    for (const [x, radius] of bodies) {
+    pen.lineJoin = 'round';
+    if (all) {
+      pen.clearRect(0, 0, w, h);
+      pen.globalAlpha = 0.55;
+      pen.fillStyle = colors.text;
       pen.beginPath();
-      pen.arc(origin + x * scale, h / 2, radius, 0, 2 * Math.PI);
+      pen.arc(origin + moon * scale, h / 2, 2.6 * line, 0, 2 * Math.PI);
       pen.fill();
     }
-
     for (const p of paths) {
-      pen.strokeStyle = pen.fillStyle = colors[p.tone];
-      if (p.thick) {
-        pen.lineWidth = p.weight;
-        pen.globalAlpha = p.alpha;
-        stroke(pen, p, 0, now);
-      }
-      if (now > 0 && now < p.T) {
-        const [x, y] = point(p, after(p, now), now);
-        pen.globalAlpha = Math.min(1, 2 * p.alpha * shade(p, now));
-        pen.beginPath();
-        pen.arc(x, y, p.thick ? 2.2 : 1.4, 0, 2 * Math.PI);
-        pen.fill();
-      }
+      pen.strokeStyle = colors[p.tone];
+      pen.lineWidth = p.weight * line;
+      pen.globalAlpha = p.alpha;
+      stroke(p, all ? 0 : p.done, now);
+      p.done = now;
     }
-    pen.globalAlpha = 1;
   }
 
   function tick(now) {
