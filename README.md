@@ -24,13 +24,13 @@ pydylan is not released yet, hence it has the note "Coming soon" in place of a p
 
 ## The backdrop
 
-The backdrop is the Cislunar Manifolds backdrop of [Tycho Talk](https://github.com/beeson-group/tycho-talk), as on the closing slide of the template. It shows the Lyapunov orbits at the libration points L1 and L2 of the Earth and the Moon, with trajectories of their unstable manifolds in orange and of their stable manifolds in violet. The trajectories, the colors, the line widths, and the pacing are the ones of the slide: each trajectory is 2.2 periods of its orbit long, and the whole backdrop is traced once in 12 s.
+The backdrop is the Cislunar Manifolds backdrop of [Tycho Talk](https://github.com/beeson-group/tycho-talk), as on the closing slide of the template. It shows trajectories of the manifolds of the Lyapunov orbits at the libration points L1 and L2 of the Earth and the Moon, with the unstable manifolds in orange and the stable manifolds in violet. The trajectories, the colors, the line widths, and the pacing are the ones of the slide: each trajectory is 2.2 periods of its orbit long, and the whole backdrop is traced once in 12 s. The two orbits are white on the slide, and they are not drawn here.
 
 The view is also the one of the slide. In `backdrop.js`, `HALF` is half of the height of the view and `CX` is the horizontal coordinate at the middle of the window, both in units of the distance from the Earth to the Moon. In a narrow window the drawing is smaller and moved to the left, so that the orbit at L2 is still inside the window. The backdrop is drawn at full strength beside the text and at 55% of its strength under the text, which is the value of `--backdrop-under` in `index.html`.
 
 The backdrop is drawn complete for a visitor who asks for reduced motion, and for one who comes back to the page in the same tab. The trace is also completed at once when a preview is opened.
 
-The trajectories are in `manifolds.json`, which is written by `tools/manifolds.mjs`. In this tool we compute the two orbits and their unstable manifolds in the planar circular restricted three-body problem, with the constants and the stop rule of `talk/src/backdrops.ts` in the [tycho](https://github.com/beeson-group/tycho) repository. The stable manifolds are the mirror images of the unstable ones, and they are made in `backdrop.js`. To write the file again, run the tool with Node, which is its only requirement.
+The trajectories are in `manifolds.json`, which is written by `tools/manifolds.mjs`. In this tool we compute the two orbits and their unstable manifolds in the planar circular restricted three-body problem, with the constants and the stop rule of `talk/src/backdrops.ts` in the [tycho](https://github.com/beeson-group/tycho) repository. Only the unstable manifolds are written to the file. The stable manifolds are their mirror images, and they are made in `backdrop.js`. To write the file again, run the tool with Node, which is its only requirement.
 
 ```sh
 node tools/manifolds.mjs > manifolds.json
