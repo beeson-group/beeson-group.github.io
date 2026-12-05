@@ -24,12 +24,14 @@ pydylan is not released yet, hence it has the note "Coming soon" in place of a p
 
 ## The backdrop
 
-The backdrop is the low-thrust transfer that the logo of the group shows, from an orbit about the Earth to an orbit about the Moon through the halo orbit at the libration point L1. The stable and unstable tubes of the halo orbit are drawn with it. In `backdrop.js` we trace it once in 20 s, as on the title slide of [Tycho Talk](https://github.com/beeson-group/tycho-talk). It is drawn complete for a visitor who asks for reduced motion, and for one who comes back to the page in the same tab. The trace is also completed at once when a preview is opened.
+The backdrop is the Cislunar Manifolds backdrop of [Tycho Talk](https://github.com/beeson-group/tycho-talk). It shows the Lyapunov orbits at the libration points L1 and L2 of the Earth and the Moon, with trajectories of their unstable manifolds in orange and of their stable manifolds in violet. On a slide of Tycho Talk the trajectories end after 2.2 periods of their orbit, in the middle of the screen. Here we follow each trajectory until it is outside a box that is larger than the window, at the Earth or the Moon, or 14 time units long. A trajectory that is stopped at the time limit is still on the screen, so it is faded out over the last 30% of its time, and its mirror image is faded in.
 
-The trajectories are in `brand/transfer.json`. This file is a thinned copy of `talk/brand/transfer.js` in the [tycho](https://github.com/beeson-group/tycho) repository, which was computed with DyLAN. To write the file again after a change of its source, run `tools/transfer.mjs` with Node, which is its only requirement.
+In `backdrop.js` we trace the backdrop once in 18 s. It is drawn complete for a visitor who asks for reduced motion, and for one who comes back to the page in the same tab. The trace is also completed at once when a preview is opened. In a wide window the Earth is at the middle of the page and the two orbits are in the right margin. In a narrow or a tall window the Moon is at the middle.
+
+The trajectories are in `manifolds.json`, which is written by `tools/manifolds.mjs`. In this tool we compute the two orbits and their unstable manifolds in the planar circular restricted three-body problem, with the constants of `talk/src/backdrops.ts` in the [tycho](https://github.com/beeson-group/tycho) repository. The stable manifolds are the mirror images of the unstable ones, and they are made in `backdrop.js`. To write the file again, run the tool with Node, which is its only requirement.
 
 ```sh
-node tools/transfer.mjs ../tycho/talk/brand/transfer.js > brand/transfer.json
+node tools/manifolds.mjs > manifolds.json
 ```
 
 ## Project sites
@@ -38,4 +40,4 @@ The project sites of the organization are served below the same address, e.g. `/
 
 ## Marks and fonts
 
-The files in `brand/` are the logo of the Beeson group, the transfer that it shows, and the shield of Princeton University for dark and light backgrounds. The logo is a mark of the Beeson group and the shield is a trademark of Princeton University, and none of these files is licensed for reuse. The two files of the shield are cut from the lockups of Princeton Engineering, `talk/brand/lockup-dark.png` and `talk/brand/lockup-light.png` in the [tycho](https://github.com/beeson-group/tycho) repository. The fonts in `fonts/` are Inter and Source Serif 4, under the SIL Open Font License, whose text is in the same folder.
+The files in `brand/` are the logo of the Beeson group and the shield of Princeton University for dark and light backgrounds. The logo is a mark of the Beeson group and the shield is a trademark of Princeton University, and none of these files is licensed for reuse. The two files of the shield are cut from the lockups of Princeton Engineering, `talk/brand/lockup-dark.png` and `talk/brand/lockup-light.png` in the [tycho](https://github.com/beeson-group/tycho) repository. The fonts in `fonts/` are Inter and Source Serif 4, under the SIL Open Font License, whose text is in the same folder.
