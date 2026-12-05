@@ -3,50 +3,72 @@
   const pen = canvas?.getContext('2d');
   if (!pen) return;
 
-  const SECONDS = 20;
+  const SECONDS = 18;
   const COLUMN = 1072;
   const SEEN = 'backdrop-traced';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const tubes = document.createElement('canvas');
-  const tubePen = tubes.getContext('2d');
+  const pool = document.createElement('canvas');
+  const poolPen = pool.getContext('2d');
 
-  let paths = [], view = null, colors = {}, clock = 0, frame = 0, last = 0;
+  let paths = [], bodies = [], view = null, colors = {}, span = 0, clock = 0, frame = 0, last = 0;
 
-  function read({ space, time, styles, paths: packed }) {
-    return packed.map(([style, ...steps]) => {
-      const n = steps.length / 3, xy = new Float32Array(2 * n), t = new Float32Array(n);
-      let x = 0, y = 0, at = 0;
-      for (let i = 0; i < n; i++) {
-        x += steps[3 * i];
-        y += steps[3 * i + 1];
-        at += steps[3 * i + 2];
-        xy[2 * i] = x / space;
-        xy[2 * i + 1] = y / space;
-        t[i] = at / time;
-      }
-      return { ...styles[style], xy, t, T: t[n - 1], px: new Float32Array(2 * n), done: 0 };
-    });
+  function unpacked(steps, space, time) {
+    const n = steps.length / 3, xy = new Float32Array(2 * n), t = new Float32Array(n);
+    let x = 0, y = 0, at = 0;
+    for (let i = 0; i < n; i++) {
+      x += steps[3 * i];
+      y += steps[3 * i + 1];
+      at += steps[3 * i + 2];
+      xy[2 * i] = x / space;
+      xy[2 * i + 1] = y / space;
+      t[i] = at / time;
+    }
+    return { xy, t, T: t[n - 1], px: new Float32Array(2 * n), done: 0 };
+  }
+
+  function mirrored({ xy, t, T }) {
+    const n = t.length, out = { xy: new Float32Array(2 * n), t: new Float32Array(n), T, px: new Float32Array(2 * n), done: 0 };
+    for (let i = 0; i < n; i++) {
+      out.xy[2 * i] = xy[2 * (n - 1 - i)];
+      out.xy[2 * i + 1] = -xy[2 * (n - 1 - i) + 1];
+      out.t[i] = T - t[n - 1 - i];
+    }
+    return out;
+  }
+
+  function read({ space, time, mu, points, orbits, tubes }) {
+    bodies = [[-mu, 5], [1 - mu, 2.6], [points[0], 1.6], [points[1], 1.6]];
+    const out = orbits.map((steps) => ({ ...unpacked(steps, space, time), tone: 'text', alpha: 0.8, weight: 1.3, thick: true }));
+    for (const [ends, ...steps] of tubes) {
+      const tube = unpacked(steps, space, time), fade = ends ? 0.3 * tube.T : 0;
+      out.push({ ...tube, tone: 'orange', alpha: 0.42, weight: 1, tail: fade });
+      out.push({ ...mirrored(tube), tone: 'violet', alpha: 0.42, weight: 1, lead: fade });
+    }
+    span = Math.max(...out.map((p) => p.T));
+    return out;
   }
 
   function palette() {
     const css = getComputedStyle(document.documentElement);
-    return { orange: css.getPropertyValue('--color-accent').trim(), violet: css.getPropertyValue('--color-mark').trim() };
+    const color = (name) => css.getPropertyValue(name).trim();
+    return { orange: color('--color-accent'), violet: color('--color-mark'), text: color('--color-text'), body: color('--color-subtle') };
   }
 
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2);
     if (!w || !h) return;
-    const column = Math.min(w, COLUMN), margin = (w - column) / 2;
-    const wide = margin > 120 ? (column / 2 + 0.55 * margin) / 0.95 : Infinity;
-    const scale = Math.min(wide, (w / 2 - 10) / 1.1, (h / 2 - 12) / 0.7);
-    view = { w, h, ratio, unit: Math.max(0.6, Math.min(1, scale / 500)) };
+    const margin = (w - Math.min(w, COLUMN)) / 2, tall = h / 2.5;
+    const beside = Math.min(w / 2 - margin / 2, (w / 2 - 8) / 1.21), wide = margin > 120 && beside >= tall;
+    const scale = wide ? beside : Math.max(Math.min(1.75 * w, 600), tall);
+    const origin = w / 2 - bodies[wide ? 0 : 1][0] * scale;
+    view = { w, h, ratio, scale, origin };
     for (const p of paths) {
       for (let i = 0; i < p.t.length; i++) {
-        p.px[2 * i] = w / 2 + p.xy[2 * i] * scale;
-        p.px[2 * i + 1] = h / 2 - (p.xy[2 * i + 1] + 0.09) * scale;
+        p.px[2 * i] = origin + p.xy[2 * i] * scale;
+        p.px[2 * i + 1] = h / 2 - p.xy[2 * i + 1] * scale;
       }
     }
-    for (const c of [canvas, tubes]) {
+    for (const c of [canvas, pool]) {
       c.width = Math.round(w * ratio);
       c.height = Math.round(h * ratio);
     }
@@ -68,6 +90,10 @@
     return [px[2 * i - 2] + k * (px[2 * i] - px[2 * i - 2]), px[2 * i - 1] + k * (px[2 * i + 1] - px[2 * i - 1])];
   }
 
+  function shade(p, u) {
+    return Math.min(1, p.lead ? u / p.lead : 1, p.tail ? (p.T - u) / p.tail : 1) ** 2;
+  }
+
   function stroke(c, p, from, to) {
     const end = Math.min(to, p.T);
     if (end <= from) return;
@@ -78,10 +104,10 @@
     for (let i = first; i < p.t.length; i++) {
       const stop = p.t[i] >= end, v = stop ? end : p.t[i];
       const [nx, ny] = stop ? point(p, i, end) : [p.px[2 * i], p.px[2 * i + 1]];
-      const mid = (u + v) / 2;
-      if (p.fade < mid) {
+      const k = shade(p, (u + v) / 2);
+      if (k < 1) {
         c.stroke();
-        c.globalAlpha = p.alpha * ((p.T - mid) / (p.T - p.fade)) ** 2;
+        c.globalAlpha = p.alpha * k;
         c.beginPath();
         c.moveTo(x, y);
         c.lineTo(nx, ny);
@@ -98,39 +124,46 @@
 
   function draw(all) {
     if (!view) return;
-    const { w, h, ratio, unit } = view;
-    tubePen.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (all) tubePen.clearRect(0, 0, w, h);
+    const { w, h, ratio, scale, origin } = view, now = clock === Infinity ? Infinity : (clock / SECONDS) * span;
+    poolPen.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (all) poolPen.clearRect(0, 0, w, h);
     pen.setTransform(ratio, 0, 0, ratio, 0, 0);
     pen.clearRect(0, 0, w, h);
-    pen.lineCap = pen.lineJoin = tubePen.lineJoin = 'round';
+    pen.lineCap = pen.lineJoin = poolPen.lineJoin = 'round';
 
     for (const p of paths) {
-      if (p.weight >= 1) continue;
-      const u = clock - p.start;
-      tubePen.strokeStyle = colors[p.tone];
-      tubePen.lineWidth = p.weight * unit;
-      tubePen.globalAlpha = p.alpha;
-      stroke(tubePen, p, all ? 0 : p.done, u);
-      p.done = Math.max(0, u);
+      if (p.thick) continue;
+      poolPen.strokeStyle = colors[p.tone];
+      poolPen.lineWidth = p.weight;
+      poolPen.globalAlpha = p.alpha;
+      stroke(poolPen, p, all ? 0 : p.done, now);
+      p.done = now;
     }
-    pen.drawImage(tubes, 0, 0, w, h);
+    pen.drawImage(pool, 0, 0, w, h);
+
+    pen.fillStyle = colors.body;
+    for (const [x, radius] of bodies) {
+      pen.beginPath();
+      pen.arc(origin + x * scale, h / 2, radius, 0, 2 * Math.PI);
+      pen.fill();
+    }
 
     for (const p of paths) {
-      if (p.weight < 1) continue;
-      const u = clock - p.start;
-      pen.strokeStyle = pen.fillStyle = pen.shadowColor = colors[p.tone];
-      pen.shadowBlur = p.glow ? 6 * unit * ratio : 0;
-      pen.lineWidth = p.weight * unit;
-      stroke(pen, p, 0, u);
-      if (u > 0 && u < p.T) {
-        const [x, y] = point(p, after(p, u), u);
+      pen.strokeStyle = pen.fillStyle = colors[p.tone];
+      if (p.thick) {
+        pen.lineWidth = p.weight;
+        pen.globalAlpha = p.alpha;
+        stroke(pen, p, 0, now);
+      }
+      if (now > 0 && now < p.T) {
+        const [x, y] = point(p, after(p, now), now);
+        pen.globalAlpha = Math.min(1, 2 * p.alpha * shade(p, now));
         pen.beginPath();
-        pen.arc(x, y, p.head * unit, 0, 2 * Math.PI);
+        pen.arc(x, y, p.thick ? 2.2 : 1.4, 0, 2 * Math.PI);
         pen.fill();
       }
     }
-    pen.shadowBlur = 0;
+    pen.globalAlpha = 1;
   }
 
   function tick(now) {
@@ -162,7 +195,7 @@
 
   async function start() {
     try {
-      paths = read(await (await fetch('/brand/transfer.json')).json());
+      paths = read(await (await fetch('/manifolds.json')).json());
     } catch {
       return;
     }
