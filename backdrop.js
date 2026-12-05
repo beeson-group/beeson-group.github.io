@@ -4,10 +4,8 @@
   if (!pen) return;
 
   const SECONDS = 12;
-  const COLUMN = 1072;
-  const WIDTH = 1.68;
-  const HEIGHT = 1.05;
-  const MOON = 0.6;
+  const HALF = 0.6;
+  const CX = 0.42;
   const SEEN = 'backdrop-traced';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -57,8 +55,8 @@
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2);
     if (!w || !h) return;
-    const wide = (w - COLUMN) / 2 > 120, scale = Math.max(w / WIDTH, Math.min(h / HEIGHT, 1.4 * w));
-    const origin = w * (wide ? MOON : 0.5) - moon * scale;
+    const scale = Math.min(h / (2 * HALF), 1.4 * w);
+    const origin = Math.min(w / 2 - CX * scale, w - (moon + 0.22) * scale);
     view = { w, h, ratio, scale, origin };
     for (const p of paths) {
       for (let i = 0; i < p.t.length; i++) {
