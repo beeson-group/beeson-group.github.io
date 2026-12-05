@@ -28,7 +28,7 @@ The backdrop is the Cislunar Manifolds backdrop of [Tycho Talk](https://github.c
 
 The view is also the one of the slide. In `backdrop.js`, `HALF` is half of the height of the view and `CX` is the horizontal coordinate at the middle of the window, both in units of the distance from the Earth to the Moon. In a narrow window the drawing is smaller and moved to the left, so that the orbit at L2 is still inside the window. The backdrop is drawn at full strength beside the text and at 55% of its strength under the text, which is the value of `--backdrop-under` in `index.html`.
 
-The backdrop is drawn complete for a visitor who asks for reduced motion, and for one who comes back to the page in the same tab. The trace is also completed at once when a preview is opened.
+The backdrop is drawn complete for a visitor who asks for reduced motion, and for one who comes back to the page in the same tab. The trace is also completed at once when a preview is opened. With a click on the shield the visitor goes back to the top of the page and the backdrop is traced again, without a reload.
 
 The trajectories are in `manifolds.json`, which is written by `tools/manifolds.mjs`. In this tool we compute the two orbits and their unstable manifolds in the planar circular restricted three-body problem, with the constants and the stop rule of `talk/src/backdrops.ts` in the [tycho](https://github.com/beeson-group/tycho) repository. Only the unstable manifolds are written to the file. The stable manifolds are their mirror images, and they are made in `backdrop.js`. To write the file again, run the tool with Node, which is its only requirement.
 
