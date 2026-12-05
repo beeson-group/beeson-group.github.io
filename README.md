@@ -12,15 +12,13 @@ The page is light or dark according to the setting of the visitor's system. Its 
 
 The list has four entries: TyCHO, tycho.observer, tycho.talk, and pydylan. tycho.observer and tycho.talk are named by their sites, and each of the two names is a link to its site.
 
-Each of the first three has a live preview, a page in a frame over a still, as on the TyCHO page of claudiovestini.com. A preview is closed at first and as wide as the text, whose column of 64rem is the wide column of claudiovestini.com. In `stage.js` we load the page when the reader opens the preview. The pointer is given to the page only after a click, hence the wheel scrolls our page and not the preview. One page runs at a time, since two of them at once are slow: a preview goes back to its still when it is closed or out of view, and when another preview is started.
+Each of the first three has a live preview, a page in a frame, as on the TyCHO page of claudiovestini.com. A preview is closed at first and as wide as the text, whose column of 64rem is the wide column of claudiovestini.com. In `stage.js` we load the page when the reader opens the preview. The pointer is given to the page only after a click, hence the wheel scrolls our page and not the preview. One preview is open at a time, since two pages at once are slow: the other previews are closed when the reader opens one. A preview does not have a still, since a still is seen as a flash when the page is shown in its place. Hence the frame is dark until the page has loaded. The page is removed while the frame is out of view, and it is loaded again when the frame is back in view.
 
 - The preview of TyCHO is the page of the mapping from the s-plane to the z-plane, `https://claudiovestini.com/tycho/s-to-z/preview.html`.
 - The preview of tycho.observer is the periodic orbit catalog, `https://claudiovestini.com/tycho/periodic-orbit-catalog/preview.html`. This page is about 15 MB in transfer.
 - The preview of tycho.talk is its public template, the project site `/tycho-talk/`.
 
 The first two pages are downloaded from the latest release of TyCHO at each build of claudiovestini.com, hence they stay current without a change here.
-
-The still of each preview is a screenshot of its page at 1024 px by 576 px, the size of the frame on a desktop, and the three stills are in `previews/`. A still that shows another view than its page is seen as a flash when the page is shown in its place, hence a still is to be taken again when its page changes.
 
 pydylan is not released yet, hence it has the note "Coming soon" in place of a preview.
 
@@ -40,4 +38,4 @@ The project sites of the organization are served below the same address, e.g. `/
 
 ## Marks and fonts
 
-The files in `brand/` are the logo of the Beeson group, the transfer that it shows, and the lockups of Princeton Engineering for dark and light backgrounds. The logo is a mark of the Beeson group and the lockups are trademarks of Princeton University, and none of these files is licensed for reuse. The lockups are copies of `talk/brand/lockup-dark.png` and `talk/brand/lockup-light.png` in the [tycho](https://github.com/beeson-group/tycho) repository, trimmed to the mark and 720 px wide. The fonts in `fonts/` are Inter and Source Serif 4, under the SIL Open Font License, whose text is in the same folder.
+The files in `brand/` are the logo of the Beeson group, the transfer that it shows, and the shield of Princeton University for dark and light backgrounds. The logo is a mark of the Beeson group and the shield is a trademark of Princeton University, and none of these files is licensed for reuse. The two files of the shield are cut from the lockups of Princeton Engineering, `talk/brand/lockup-dark.png` and `talk/brand/lockup-light.png` in the [tycho](https://github.com/beeson-group/tycho) repository. The fonts in `fonts/` are Inter and Source Serif 4, under the SIL Open Font License, whose text is in the same folder.
