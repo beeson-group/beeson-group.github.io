@@ -156,37 +156,30 @@
       }
 
       .portrait {
-        order: -1;
+        justify-self: start;
+        border-radius: 50%;
+      }
+
+      .portrait img {
         width: 9rem;
         height: 9rem;
         border-radius: 50%;
       }
 
       @media (min-width: 40em) {
-        .intro {
-          grid-template-columns: 1fr auto;
-        }
-
         .intro h1 {
           font-size: var(--fs-5);
         }
 
-        .portrait {
-          order: 0;
-          width: 15rem;
-          height: 15rem;
+        .portrait img {
+          width: 12rem;
+          height: 12rem;
         }
       }
 
       .role {
         margin-top: 0.5rem;
         color: var(--color-subtle);
-      }
-
-      .prose {
-        margin-top: 2.25rem;
-        font-size: 1.125rem;
-        line-height: 1.65;
       }
 
       .section-head {
@@ -480,16 +473,7 @@
 
       .intro {
         display: grid;
-        align-items: center;
         gap: 1.25rem;
-      }
-
-      .prose {
-        font-family: var(--font-serif);
-      }
-
-      .prose > * + * {
-        margin-top: 1em;
       }
 
       .section {
@@ -536,16 +520,12 @@
 
       <main id="main" tabindex="-1" class="main">
         <section class="intro">
+          <a class="portrait" href="https://beeson.princeton.edu/" title="Academic website"><img src="/brand/logo.webp" width="460" height="460" alt="Academic website of the Beeson Group"></a>
           <div>
             <h1>Beeson Group</h1>
             <p class="role">Mechanical and Aerospace Engineering<br>Princeton University</p>
           </div>
-          <img class="portrait" src="/brand/logo.webp" width="460" height="460" alt="Logo of the Beeson Group">
         </section>
-
-        <div class="prose">
-          <p>Check out our <a href="https://beeson.princeton.edu/">academic website</a> for more information.</p>
-        </div>
 
         <section id="software" class="section">
           <div class="section-head">
