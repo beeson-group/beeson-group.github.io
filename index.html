@@ -46,8 +46,7 @@
         --color-muted: #6d6d74;
         --color-accent: #f08050;
         --color-mark: #c94fe6;
-        --backdrop-alpha: 0.55;
-        --backdrop-under: 0.16;
+        --backdrop-under: 0.55;
 
         --font-ui: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
         --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -71,8 +70,6 @@
           --color-text: #f2f2ef;
           --color-subtle: #a6a6a0;
           --color-muted: #7c7c76;
-          --backdrop-alpha: 0.6;
-          --backdrop-under: 0.22;
         }
       }
 
@@ -111,7 +108,6 @@
       .backdrop {
         --column: calc(var(--measure) / 2 + var(--pad-x));
         --under: rgb(0 0 0 / var(--backdrop-under));
-        opacity: var(--backdrop-alpha);
         -webkit-mask-image: linear-gradient(to right, #000 calc(50% - var(--column) - 5rem), var(--under) calc(50% - var(--column) + 0.5rem), var(--under) calc(50% + var(--column) - 0.5rem), #000 calc(50% + var(--column) + 5rem));
         mask-image: linear-gradient(to right, #000 calc(50% - var(--column) - 5rem), var(--under) calc(50% - var(--column) + 0.5rem), var(--under) calc(50% + var(--column) - 0.5rem), #000 calc(50% + var(--column) + 5rem));
       }
