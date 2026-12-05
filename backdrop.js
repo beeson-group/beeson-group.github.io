@@ -167,6 +167,16 @@
       clock = Infinity;
       draw(false);
     }, true);
+    document.querySelector('a.home')?.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      for (const fold of document.querySelectorAll('details[open]')) fold.open = false;
+      scrollTo(0, 0);
+      if (still.matches) return;
+      clock = 0;
+      draw(true);
+      run();
+    });
     fit();
     run();
   }
