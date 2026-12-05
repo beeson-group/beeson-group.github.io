@@ -6,8 +6,7 @@ const MOON_RADIUS = 0.0045;
 const AMPLITUDES = [0.0313, 0.0408];
 const PHASES = 14;
 const KICK = 1e-5;
-const SPAN = 14;
-const BOX = { left: -1.8, right: 2.15, top: 1.35 };
+const SPAN = 2.2;
 const SPACE = 1e4;
 const TIME = 1e3;
 const TOLERANCE = 3e-4;
@@ -93,10 +92,9 @@ function tube(s0, sign, T) {
     t += next.dt;
     points.push([s[0], s[1], t]);
     const [x, y] = s;
-    if (Math.hypot(x + MU, y) < EARTH_RADIUS || Math.hypot(x - 1 + MU, y) < MOON_RADIUS) return { points, ends: false };
-    if (x < BOX.left || x > BOX.right || Math.abs(y) > BOX.top) return { points, ends: false };
+    if (Math.hypot(x + MU, y) < EARTH_RADIUS || Math.hypot(x - 1 + MU, y) < MOON_RADIUS || Math.hypot(x - 0.8, y) > 2.4) break;
   }
-  return { points, ends: true };
+  return points;
 }
 
 function thin(points) {
@@ -135,11 +133,10 @@ for (const n of [1, 2]) {
   orbits.push(packed(thin([...states.map(([x, y], i) => [x, y, times[i]]), [states[0][0], states[0][1], T]])));
   for (let k = 0; k < PHASES; k++) {
     for (const sign of [1, -1]) {
-      const { points, ends } = tube(states[Math.floor((k / PHASES) * states.length)], sign, SPAN);
-      tubes.push([ends ? 1 : 0, ...packed(thin(points))]);
+      tubes.push(packed(thin(tube(states[Math.floor((k / PHASES) * states.length)], sign, SPAN * T))));
     }
   }
 }
 
 const rows = (list) => list.map((row) => `[${row.join(',')}]`).join(',\n');
-process.stdout.write(`{"space":${SPACE},"time":${TIME},"mu":${MU},"points":[${lagrange(1)},${lagrange(2)}],\n"orbits":[\n${rows(orbits)}\n],\n"tubes":[\n${rows(tubes)}\n]}\n`);
+process.stdout.write(`{"space":${SPACE},"time":${TIME},"mu":${MU},\n"orbits":[\n${rows(orbits)}\n],\n"tubes":[\n${rows(tubes)}\n]}\n`);
