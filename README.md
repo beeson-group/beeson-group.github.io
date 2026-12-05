@@ -4,18 +4,21 @@ The landing page of the Beeson group at Princeton University, served at <https:/
 
 ## Editing the page
 
-The page is one static file, `index.html`, with its styles inline, and two scripts, `backdrop.js` for the backdrop and `stage.js` for the previews. It does not have a build step or a framework. The text at the top is the text of the profile of the organization, `profile/README.md` in the repository `.github`, and the software is a plain list. After a push to `main`, the change is live within a minute or two through GitHub Pages.
+The page is one static file, `index.html`, with its styles inline, and two scripts, `backdrop.js` for the backdrop and `stage.js` for the previews. It does not have a build step or a framework. The software is a plain list in `index.html`. After a push to `main`, the change is live within a minute or two through GitHub Pages. We do not write comments in the code of this repository, and what is worth knowing about the code is in this file.
 
 The page is light or dark according to the setting of the visitor's system. Its look is shared with the personal sites of two members of the group, [claudiovestini.com](https://claudiovestini.com/) and [jannikgraebner.github.io](https://jannikgraebner.github.io/).
 
-## The previews
+## The software
 
-Tycho Talk and TyCHO are named by their sites, tycho.talk and tycho.observer, and each name is a link to its site. The site of TyCHO is not served at tycho.observer yet, hence for now this name is a link to the documentation of TyCHO. Once the site is served, the link in `index.html` is to be changed to `https://tycho.observer/`.
+The list has four entries: TyCHO, tycho.observer, tycho.talk, and pydylan. tycho.observer and tycho.talk are named by their sites, and each of the two names is a link to its site.
 
-Each of the two has a live preview, a page in a frame over a still, as on the TyCHO page of claudiovestini.com. A preview is closed at first and as wide as the text, whose column of 64rem is the wide column of claudiovestini.com. In `stage.js` we load the page when the reader opens the preview. One page runs at a time, since two of them at once are slow: a preview goes back to its still when it is closed or out of view, and when another preview is started.
+Each of the first three has a live preview, a page in a frame over a still, as on the TyCHO page of claudiovestini.com. A preview is closed at first and as wide as the text, whose column of 64rem is the wide column of claudiovestini.com. In `stage.js` we load the page when the reader opens the preview. The pointer is given to the page only after a click, hence the wheel scrolls our page and not the preview. One page runs at a time, since two of them at once are slow: a preview goes back to its still when it is closed or out of view, and when another preview is started.
 
-- The preview of Tycho Talk is its demo deck, the project site `/tycho-talk/`. Its still is `previews/tycho-talk.webp`, a screenshot of the title slide at 1024 px by 576 px.
-- The preview of TyCHO is the periodic orbit catalog, `https://claudiovestini.com/tycho/periodic-orbit-catalog/preview.html`, with the still `poster.webp` beside it. Both are downloaded from the latest release of TyCHO at each build of claudiovestini.com, hence they stay current without a change here. The page is about 15 MB in transfer.
+- The preview of TyCHO is the page of the mapping from the s-plane to the z-plane, `https://claudiovestini.com/tycho/s-to-z/preview.html`.
+- The preview of tycho.observer is the periodic orbit catalog, `https://claudiovestini.com/tycho/periodic-orbit-catalog/preview.html`. This page is about 15 MB in transfer.
+- The preview of tycho.talk is its public template, the project site `/tycho-talk/`. Its still is `previews/tycho-talk.webp`, a screenshot of the title slide at 1024 px by 576 px.
+
+The still of each of the first two is the file `poster.webp` in the folder of its page. These pages and stills are downloaded from the latest release of TyCHO at each build of claudiovestini.com, hence they stay current without a change here.
 
 pydylan is not released yet, hence it has the note "Coming soon" in place of a preview.
 
@@ -35,4 +38,4 @@ The project sites of the organization are served below the same address, e.g. `/
 
 ## Marks and fonts
 
-The files in `brand/` are the logo of the Beeson group and the transfer that it shows, and they are not licensed for reuse. The fonts in `fonts/` are Inter and Source Serif 4, under the SIL Open Font License, whose text is in the same folder.
+The files in `brand/` are the logo of the Beeson group, the transfer that it shows, and the lockups of Princeton Engineering for dark and light backgrounds. The logo is a mark of the Beeson group and the lockups are trademarks of Princeton University, and none of these files is licensed for reuse. The lockups are copies of `talk/brand/lockup-dark.png` and `talk/brand/lockup-light.png` in the [tycho](https://github.com/beeson-group/tycho) repository, trimmed to the mark and 720 px wide. The fonts in `fonts/` are Inter and Source Serif 4, under the SIL Open Font License, whose text is in the same folder.
