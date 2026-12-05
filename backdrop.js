@@ -35,13 +35,12 @@
     return out;
   }
 
-  function read({ space, time, mu, orbits, tubes }) {
+  function read({ space, time, mu, tubes }) {
     moon = 1 - mu;
-    const out = orbits.map((steps) => ({ ...unpacked(steps, space, time), tone: 'text', alpha: 0.8, weight: 1.3 }));
-    for (const steps of tubes) {
+    const out = tubes.flatMap((steps) => {
       const tube = unpacked(steps, space, time);
-      out.push({ ...tube, tone: 'orange', alpha: 0.42, weight: 1 }, { ...mirrored(tube), tone: 'violet', alpha: 0.42, weight: 1 });
-    }
+      return [{ ...tube, tone: 'orange' }, { ...mirrored(tube), tone: 'violet' }];
+    });
     span = Math.max(...out.map((p) => p.T));
     return out;
   }
@@ -109,10 +108,10 @@
       pen.arc(origin + moon * scale, h / 2, 2.6 * line, 0, 2 * Math.PI);
       pen.fill();
     }
+    pen.lineWidth = line;
+    pen.globalAlpha = 0.42;
     for (const p of paths) {
       pen.strokeStyle = colors[p.tone];
-      pen.lineWidth = p.weight * line;
-      pen.globalAlpha = p.alpha;
       stroke(p, all ? 0 : p.done, now);
       p.done = now;
     }

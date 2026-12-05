@@ -70,16 +70,15 @@ function lyapunov(n, amplitude) {
     members.push({ x0, vy: w, T: 2 * fw.t });
   }
   const { x0, vy, T } = members.at(-1);
-  const states = [], times = [];
+  const states = [];
   let s = [x0, 0, 0, vy], t = 0;
   while (t < T) {
     states.push(s);
-    times.push(t);
     const next = step(s);
     s = next.s;
     t += next.dt;
   }
-  return { states, times, T };
+  return { states, T };
 }
 
 function tube(s0, sign, T) {
@@ -127,10 +126,9 @@ function packed(points) {
   return out;
 }
 
-const orbits = [], tubes = [];
+const tubes = [];
 for (const n of [1, 2]) {
-  const { states, times, T } = lyapunov(n, AMPLITUDES[n - 1]);
-  orbits.push(packed(thin([...states.map(([x, y], i) => [x, y, times[i]]), [states[0][0], states[0][1], T]])));
+  const { states, T } = lyapunov(n, AMPLITUDES[n - 1]);
   for (let k = 0; k < PHASES; k++) {
     for (const sign of [1, -1]) {
       tubes.push(packed(thin(tube(states[Math.floor((k / PHASES) * states.length)], sign, SPAN * T))));
@@ -138,5 +136,4 @@ for (const n of [1, 2]) {
   }
 }
 
-const rows = (list) => list.map((row) => `[${row.join(',')}]`).join(',\n');
-process.stdout.write(`{"space":${SPACE},"time":${TIME},"mu":${MU},\n"orbits":[\n${rows(orbits)}\n],\n"tubes":[\n${rows(tubes)}\n]}\n`);
+process.stdout.write(`{"space":${SPACE},"time":${TIME},"mu":${MU},\n"tubes":[\n${tubes.map((row) => `[${row.join(',')}]`).join(',\n')}\n]}\n`);
