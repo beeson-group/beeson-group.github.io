@@ -1,9 +1,8 @@
 (() => {
   const press = matchMedia('(hover: none) and (pointer: coarse)').matches ? 'Tap' : 'Click';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const folds = [...document.querySelectorAll('details.fold')];
 
-  for (const fold of folds) {
+  for (const fold of document.querySelectorAll('details.fold')) {
     const stage = fold.querySelector('.stage');
     const screen = stage.querySelector('.stage-screen');
     const cover = stage.querySelector('.stage-cover');
@@ -42,7 +41,6 @@
     });
     fold.addEventListener('toggle', () => {
       if (!fold.open) return rest();
-      for (const other of folds) if (other !== fold) other.open = false;
       stage.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
     });
     new IntersectionObserver((entries) => {
