@@ -1,7 +1,3 @@
-// a preview is the live page of a piece of software in a frame over its still, as on the TyCHO page of
-// claudiovestini.com. it is closed at first, and the page is loaded when the reader opens it. the page takes the
-// pointer only after a click, hence the wheel scrolls our page and not the preview. one page runs at a time: a
-// preview goes back to its still when it is closed or out of view, and when another preview is started
 (() => {
   const press = matchMedia('(hover: none) and (pointer: coarse)').matches ? 'Tap' : 'Click';
   const calm = matchMedia('(prefers-reduced-motion: reduce)');

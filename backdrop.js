@@ -1,5 +1,3 @@
-// the backdrop is the low-thrust transfer that the logo of the group shows, from an orbit about the Earth to an
-// orbit about the Moon through the halo orbit at L1. we trace it once in 20 s, as on the title slide of Tycho Talk
 (() => {
   const canvas = document.querySelector('canvas.backdrop');
   const pen = canvas?.getContext('2d');
@@ -35,8 +33,6 @@
     return { orange: css.getPropertyValue('--color-accent').trim(), violet: css.getPropertyValue('--color-mark').trim() };
   }
 
-  // the Earth is at the middle of the page, under the text. on a wide screen the Moon is in the right margin, and
-  // at any size the whole path is inside the viewport
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2);
     if (!w || !h) return;
@@ -57,7 +53,6 @@
     draw(true);
   }
 
-  // the first point of a path after the time u
   function after(p, u) {
     let lo = 1, hi = p.t.length - 1;
     while (lo < hi) {
@@ -73,8 +68,6 @@
     return [px[2 * i - 2] + k * (px[2 * i] - px[2 * i - 2]), px[2 * i - 1] + k * (px[2 * i + 1] - px[2 * i - 1])];
   }
 
-  // the piece of a path between two of its times. it is one stroke where the path is opaque, and one stroke per
-  // segment after the time `fade`, from which the opacity falls to zero at the last point
   function stroke(c, p, from, to) {
     const end = Math.min(to, p.T);
     if (end <= from) return;
@@ -103,8 +96,6 @@
     c.stroke();
   }
 
-  // the hairlines of the tubes are kept on a canvas of their own, to which we add in each frame only what is new.
-  // the path and its head are few points, hence they are drawn again in each frame
   function draw(all) {
     if (!view) return;
     const { w, h, ratio, unit } = view;
@@ -158,7 +149,6 @@
     frame = requestAnimationFrame(tick);
   }
 
-  // a visitor who comes back to the page in the same tab finds the backdrop complete, and a reload traces it again
   function seen() {
     try {
       const reloaded = performance.getEntriesByType('navigation')[0]?.type === 'reload';
@@ -188,8 +178,6 @@
       if (still.matches) clock = Infinity;
       draw(true);
     });
-    // the trace is completed when the reader opens a preview, hence it does not run beside the page of the preview.
-    // a toggle event does not bubble, and it is heard here while it is captured
     document.addEventListener('toggle', ({ target }) => {
       if (!target.open || clock === Infinity) return;
       clock = Infinity;

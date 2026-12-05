@@ -35,8 +35,6 @@
         src: url(/fonts/source-serif-4-latin-wght-normal.woff2) format('woff2-variations');
       }
 
-      /* the violet and the orange are the two colors of the logo of the group. the dark theme is the one of
-         claudiovestini.com, and the paper of the light theme is the one of jannikgraebner.github.io */
       :root {
         color-scheme: light dark;
 
@@ -110,7 +108,6 @@
         overflow-wrap: anywhere;
       }
 
-      /* the drawing is in full strength in the margins and faint under the column of text */
       .backdrop {
         --column: calc(var(--measure) / 2 + var(--pad-x));
         --under: rgb(0 0 0 / var(--backdrop-under));
@@ -155,7 +152,6 @@
         font-size: var(--fs-4);
       }
 
-      /* the short bar under the name and at the start of each section rule is the violet of the logo */
       .intro h1::after {
         content: '';
         display: block;
@@ -166,7 +162,6 @@
         background: var(--color-mark);
       }
 
-      /* the logo stands where a personal page has a portrait */
       .portrait {
         order: -1;
         width: 7.5rem;
@@ -220,8 +215,6 @@
         color: var(--color-subtle);
       }
 
-      /* a preview is closed until the reader opens it. its switch is at the right of the name, where a piece of
-         software without a page has a note */
       .fold > summary,
       .row-note {
         position: absolute;
@@ -255,7 +248,6 @@
         transition: transform 0.2s;
       }
 
-      /* as in TyCHO, the chevron of a closed section points right, and the chevron of an open one points down */
       .fold[open] > summary::after {
         transform: translateY(-0.12rem) rotate(45deg);
       }
@@ -300,7 +292,6 @@
         object-fit: cover;
       }
 
-      /* the live page is over its still once it has loaded, and the cover is over both */
       .stage-screen iframe {
         z-index: 1;
         border: 0;
@@ -374,7 +365,6 @@
       }
 
       html {
-        /* the gutter is reserved, hence the column does not shift when a scrollbar appears */
         scrollbar-gutter: stable;
         background: var(--color-bg);
         color: var(--color-text);
@@ -408,7 +398,6 @@
         border-radius: 2px;
       }
 
-      /* the skip link stays above the viewport until it takes focus */
       .skip {
         position: absolute;
         top: 0.75rem;
@@ -466,8 +455,6 @@
         color: inherit;
       }
 
-      /* the drawing is as tall as the large viewport, which stays put while the browser of a phone hides or
-         shows its toolbar */
       .backdrop {
         position: fixed;
         top: 0;
@@ -539,7 +526,6 @@
     </style>
   </head>
   <body>
-    <!-- the transfer of the logo of the group, traced by backdrop.js -->
     <canvas class="backdrop" aria-hidden="true"></canvas>
     <a href="#main" class="skip">Skip to content</a>
     <div class="site">
@@ -556,7 +542,6 @@
           <img class="portrait" src="/brand/logo.webp" width="320" height="320" alt="Logo of the Beeson Group">
         </section>
 
-        <!-- the text of the profile of the organization on GitHub, .github/profile/README.md -->
         <div class="prose">
           <p><a href="https://beeson.princeton.edu/">Prof. Ryne Beeson</a>'s research group, department of <a href="https://mae.princeton.edu/">Mechanical and Aerospace Engineering</a>, Princeton University.</p>
           <p>Check out <a href="https://beeson.princeton.edu/">our website</a> for more information.</p>
@@ -583,7 +568,6 @@
               <p class="row-meta"><a href="https://github.com/beeson-group/tycho-talk">Source</a></p>
             </li>
             <li>
-              <!-- the site is not served at tycho.observer yet. until it is, the name links to the documentation -->
               <h3 class="row-title"><a href="https://pytycho.readthedocs.io/">tycho.observer</a></h3>
               <p class="row-text">TyCHO, an open-source toolkit for animated, interactive astrodynamics visualizations. Each visualization is a single HTML file that opens in any browser.</p>
               <details class="fold">

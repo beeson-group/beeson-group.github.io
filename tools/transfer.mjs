@@ -1,13 +1,7 @@
-// usage: node tools/transfer.mjs path/to/brand/transfer.js > brand/transfer.json
-// we read the transfer of the logo from the brand folder of Tycho Talk, and we write it in the short form that
-// backdrop.js draws
-
 import { readFileSync } from 'node:fs';
 
 const SPACE = 1e4;
 const TIME = 100;
-// in px, at the 750 px that the Earth-Moon distance takes on a wide screen, these are 0.15 for the path and 0.45
-// for a hairline of a tube
 const FINE = 2e-4;
 const COARSE = 6e-4;
 
@@ -17,7 +11,6 @@ function load(file) {
   return data;
 }
 
-// the centripetal Catmull-Rom spline through b and c, with the neighbors a and d. Tycho Talk draws the same curve
 function spline(a, b, c, d, u) {
   const knot = (p, q) => Math.sqrt(Math.hypot(q[0] - p[0], q[1] - p[1])) || 1e-6;
   const t1 = knot(a, b), t2 = t1 + knot(b, c), t3 = t2 + knot(c, d), t = t1 + u * (t2 - t1);
@@ -39,7 +32,6 @@ function smooth(points, times) {
   return out;
 }
 
-// Ramer-Douglas-Peucker. a point is dropped when it is closer than the tolerance to the chord of its neighbors
 function thin(points, tolerance) {
   const keep = new Uint8Array(points.length);
   keep[0] = keep[points.length - 1] = 1;
@@ -58,8 +50,6 @@ function thin(points, tolerance) {
   return points.filter((_, k) => keep[k]);
 }
 
-// the first point is written whole and each later point as its step from the point before, in 1e-4 of the
-// Earth-Moon distance and in hundredths of a second
 function packed(points) {
   const out = [];
   let last = [0, 0, 0];
