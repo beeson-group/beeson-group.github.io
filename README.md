@@ -20,7 +20,7 @@ Each of the first three has a live preview, a page in a frame over a still, as o
 
 The first two pages are downloaded from the latest release of TyCHO at each build of claudiovestini.com, hence they stay current without a change here.
 
-The still of each preview is a screenshot of its page at 1024 px by 576 px, the size of the frame on a desktop, and the three stills are in `previews/`. A still that shows another view than its page is seen as a flash when the page replaces it, hence a still is to be taken again when its page changes.
+The still of each preview is a screenshot of its page at 1024 px by 576 px, the size of the frame on a desktop, and the three stills are in `previews/`. A still that shows another view than its page is seen as a flash when the page is shown in its place, hence a still is to be taken again when its page changes.
 
 pydylan is not released yet, hence it has the note "Coming soon" in place of a preview.
 
