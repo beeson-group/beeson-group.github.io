@@ -1,6 +1,6 @@
 # beeson-group.github.io
 
-The landing page of the Beeson group at Princeton University, served at <https://beeson-group.github.io/>. On this page we show our open-source software, and we point to [our website at Princeton](https://beeson.princeton.edu/) for everything else.
+The landing page of the Beeson group at Princeton University, served at <https://beeson-group.github.io/>. On this page we show our open-source software. The logo above the name is a link to [our website at Princeton](https://beeson.princeton.edu/), where everything else is.
 
 ## Editing the page
 
@@ -26,7 +26,7 @@ pydylan is not released yet, hence it has the note "Coming soon" in place of a p
 
 The backdrop is the Cislunar Manifolds backdrop of [Tycho Talk](https://github.com/beeson-group/tycho-talk), as on the closing slide of the template. It shows the Lyapunov orbits at the libration points L1 and L2 of the Earth and the Moon, with trajectories of their unstable manifolds in orange and of their stable manifolds in violet. The trajectories, the colors, the line widths, and the pacing are the ones of the slide: each trajectory is 2.2 periods of its orbit long, and the whole backdrop is traced once in 12 s.
 
-The view is the only difference. In `backdrop.js` the constants `WIDTH` and `HEIGHT` are the width and the height of the view, in units of the distance from the Earth to the Moon. They are smaller than on the slide, so the trajectories run beyond the window. `MOON` is the place of the Moon across a wide window, as a fraction of its width. In a narrow window the Moon is at the middle. The backdrop is drawn at 55% of its strength under the text, which is the value of `--backdrop-under` in `index.html`.
+The view is also the one of the slide. In `backdrop.js`, `HALF` is half of the height of the view and `CX` is the horizontal coordinate at the middle of the window, both in units of the distance from the Earth to the Moon. In a narrow window the drawing is smaller and moved to the left, so that the orbit at L2 is still inside the window. The backdrop is drawn at full strength beside the text and at 55% of its strength under the text, which is the value of `--backdrop-under` in `index.html`.
 
 The backdrop is drawn complete for a visitor who asks for reduced motion, and for one who comes back to the page in the same tab. The trace is also completed at once when a preview is opened.
 
